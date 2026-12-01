@@ -21,10 +21,10 @@ for i in range(32):
  W[i]=100+7*(7-r)+c+(6 if r==7 else 0)
  K[i]=172+c*2+(2 if 2<=r<=5 else 0)
 def E(b):
- s=0
+ s=n=0
  for i,p in enumerate(b):
-  if p:s+=V[i] if p==1 else K[i] if p==2 else-W[i] if p==-1 else-K[i]
- return s
+  if p:n+=1;s+=V[i] if p==1 else K[i] if p==2 else-W[i] if p==-1 else-K[i]
+ return s*(172-3*n)//100
 def jp(b,i,p,s,pa,ca,re):
  w=1-2*s;g=abs(p)==2;f=0
  for m,l,d in J[i]:
@@ -44,7 +44,7 @@ def gc(b,s):
 def gn(b,s):
  c=gc(b,s)
  return c or[((i,l),())for i,p in enumerate(b)if p and(p>0)==(s==0)for l,d in S[i]if(abs(p)==2 or d==1-2*s)and not b[l]]
-T={};KL=[[0,0]for _ in range(64)];H=[[0]*32 for _ in range(32)];ND=[0];BG=30000
+T={};KL=[[0,0]for _ in range(64)];H=[[0]*32 for _ in range(32)];ND=[0];BG=40000
 class A(Exception):pass
 def ap(b,m):
  pa,ca=m;p=b[pa[0]];sv=[b[c]for c in ca];b[pa[0]]=0
