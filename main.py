@@ -44,7 +44,7 @@ def gc(b,s):
 def gn(b,s):
  c=gc(b,s)
  return c or[((i,l),())for i,p in enumerate(b)if p and(p>0)==(s==0)for l,d in S[i]if(abs(p)==2 or d==1-2*s)and not b[l]]
-T={};KL=[[0,0]for _ in range(64)];H=[[0]*32 for _ in range(32)];ND=[0];BG=[45000];MC=[0]
+T={};KL=[[0,0]for _ in range(64)];ND=[0];BG=[45000];MC=[0]
 class A(Exception):pass
 def ap(b,m):
  pa,ca=m;p=b[pa[0]];sv=[b[c]for c in ca];b[pa[0]]=0
@@ -55,15 +55,15 @@ def ap(b,m):
 def un(b,m,p,sv):
  pa,ca=m;b[pa[0]]=p;b[pa[-1]]=0
  for c,v in zip(ca,sv):b[c]=v
-def od(b,ms,pl):
+def od(b,ms,pl,tm=0):
  def k(m):
   pa,ca=m
   if ca:
    s=10000+100*len(ca)
    for c in ca:s+=abs(b[c])
    return-s
-  if m in KL[pl]:return-5000
-  return-(H[pa[0]][pa[-1]]//16)
+  if m==tm:return-20000
+  return-5000 if m in KL[pl] else 0
  ms.sort(key=k);return ms
 def qs(b,s,a,be,nc):
  ND[0]+=1
@@ -86,29 +86,29 @@ def sr(b,s,d,a,be,pl,nc):
  if ND[0]>BG[0]:raise A()
  if nc>=40:return 0
  if d<=0:return qs(b,s,a,be,nc)
- k=(tuple(b),s);e=T.get(k)
- if e and e[0]>=d:
-  _,v,f=e
-  if f==0:return v
-  if f==1 and v>a:a=v
-  elif f==2 and v<be:be=v
-  if a>=be:return v
+ k=(tuple(b),s);e=T.get(k);tm=0
+ if e:
+  _,v,f,tm=e
+  if e[0]>=d:
+   if f==0:return v
+   if f==1 and v>a:a=v
+   elif f==2 and v<be:be=v
+   if a>=be:return v
  ms=gn(b,s)
  if not ms:return-100000+pl
- a0=a;bv=-10**9
- for m in od(b,ms,pl):
+ a0=a;bv=-10**9;bm=0
+ for m in od(b,ms,pl,tm):
   p,sv=ap(b,m)
   try:v=-sr(b,1-s,d-1,-be,-a,pl+1,0 if m[1]else nc+1)
   finally:un(b,m,p,sv)
-  if v>bv:bv=v
+  if v>bv:bv=v;bm=m
   if v>a:a=v
   if a>=be:
    if not m[1]:
     if KL[pl][0]!=m:KL[pl][1]=KL[pl][0];KL[pl][0]=m
-    H[m[0][0]][m[0][-1]]+=d*d
    break
  if len(T)>99999:T.clear()
- T[k]=(d,bv,2 if bv<=a0 else 1 if bv>=be else 0)
+ T[k]=(d,bv,2 if bv<=a0 else 1 if bv>=be else 0,bm)
  return bv
 def rt(b,s,nc,ms):
  if len(ms)==1:return ms[0]
