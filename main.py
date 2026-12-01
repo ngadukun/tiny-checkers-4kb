@@ -112,7 +112,7 @@ def sr(b,s,d,a,be,pl,nc):
  return bv
 def rt(b,s,nc,ms):
  if len(ms)==1:return ms[0]
- MC[0]+=1;BG[0]=70000 if MC[0]<300 else 45000 if MC[0]<700 else 25000
+ MC[0]+=1;BG[0]=70000 if MC[0]<300 else 55000 if MC[0]<700 else 35000
  ND[0]=0;bt=ms[0]
  try:
   for d in(2,4,6,8,10,12,14):
