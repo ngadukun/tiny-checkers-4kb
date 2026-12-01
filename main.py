@@ -19,7 +19,7 @@ for i in range(32):
  r,f=R[i];c=int(3-abs(f-3.5))
  V[i]=100+7*r+c+(6 if r==0 else 0)
  W[i]=100+7*(7-r)+c+(6 if r==7 else 0)
- K[i]=172+c*2+(2 if 2<=r<=5 else 0)
+ K[i]=172+c*2
 def E(b):
  s=n=0
  for i,p in enumerate(b):
@@ -44,7 +44,7 @@ def gc(b,s):
 def gn(b,s):
  c=gc(b,s)
  return c or[((i,l),())for i,p in enumerate(b)if p and(p>0)==(s==0)for l,d in S[i]if(abs(p)==2 or d==1-2*s)and not b[l]]
-T={};KL=[[0,0]for _ in range(64)];H=[[0]*32 for _ in range(32)];ND=[0];BG=40000
+T={};KL=[[0,0]for _ in range(64)];H=[[0]*32 for _ in range(32)];ND=[0];BG=[45000];MC=[0]
 class A(Exception):pass
 def ap(b,m):
  pa,ca=m;p=b[pa[0]];sv=[b[c]for c in ca];b[pa[0]]=0
@@ -62,13 +62,12 @@ def od(b,ms,pl):
    s=10000+100*len(ca)
    for c in ca:s+=abs(b[c])
    return-s
-  if m==KL[pl][0]:return-5000
-  if m==KL[pl][1]:return-4000
+  if m in KL[pl]:return-5000
   return-(H[pa[0]][pa[-1]]//16)
  ms.sort(key=k);return ms
 def qs(b,s,a,be,nc):
  ND[0]+=1
- if ND[0]>BG:raise A()
+ if ND[0]>BG[0]:raise A()
  if nc>=40:return 0
  c=gc(b,s)
  if not c:
@@ -84,7 +83,7 @@ def qs(b,s,a,be,nc):
  return bv
 def sr(b,s,d,a,be,pl,nc):
  ND[0]+=1
- if ND[0]>BG:raise A()
+ if ND[0]>BG[0]:raise A()
  if nc>=40:return 0
  if d<=0:return qs(b,s,a,be,nc)
  k=(tuple(b),s);e=T.get(k)
@@ -113,6 +112,7 @@ def sr(b,s,d,a,be,pl,nc):
  return bv
 def rt(b,s,nc,ms):
  if len(ms)==1:return ms[0]
+ MC[0]+=1;BG[0]=45000 if MC[0]<300 else 30000 if MC[0]<700 else 18000
  ND[0]=0;bt=ms[0]
  try:
   for d in(2,4,6,8,10,12):
